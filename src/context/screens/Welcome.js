@@ -1,16 +1,15 @@
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
+import { Button } from '@react-navigation/elements';
+import { useNavigation } from '@react-navigation/native';
 
-export default function WelcomeScreen({ navigation }) {
+export default function WelcomeScreen() {
+  const navigation = useNavigation();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Move Atlas</Text>
-      <Button title="Sign in" onPress={() => navigation.navigate('SignIn')} />
-      <Button title="Create account" onPress={() => navigation.navigate('SignUp')} />
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <Text>Vitaj!</Text>
+      <Button onPress={() => navigation.navigate('SignIn')}>Prihlásiť sa</Button>
+      <Button onPress={() => navigation.navigate('SignUp')}>Registrácia</Button>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 32, fontWeight: 'bold', marginBottom: 20 },
-});
